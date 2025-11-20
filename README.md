@@ -22,6 +22,7 @@ A professional, responsive landing page template built with Node.js, featuring a
 - ✅ **Toast notifications** - Modern notification system for user feedback
 - ✅ **Form validation** - Client-side validation with visual feedback
 - ✅ **Working contact form** - Email integration with Gmail SMTP
+- ✅ **Multi-language support** - 🇺🇸 English and 🇪🇸 Spanish with automatic detection
 
 ## 📁 Project Structure
 
@@ -33,7 +34,8 @@ basic-landing-page-node/
 │   │   │   ├── css/
 │   │   │   │   └── style.css
 │   │   │   ├── js/
-│   │   │   │   └── main.js
+│   │   │   │   ├── i18n.js         # Multi-language translations
+│   │   │   │   └── main.js         # Main application logic
 │   │   │   └── images/
 │   │   │       └── (your logo here)
 │   │   └── index.html
@@ -136,6 +138,7 @@ The easiest way to develop is using Docker with volume mounting. Changes to HTML
 - ✅ `src/website/index.html` - HTML changes
 - ✅ `src/website/assets/css/style.css` - CSS changes  
 - ✅ `src/website/assets/js/main.js` - JavaScript changes
+- ✅ `src/website/assets/js/i18n.js` - Translation changes
 - ✅ Any images or assets
 
 **When you need to rebuild:**
@@ -349,6 +352,141 @@ Variables available in the `.env` file:
 - `EMAIL_FROM_NAME` - Sender name (default: Your Company)
 - `EMAIL_TO` - Destination email to receive messages
 
+## 🌍 Multi-Language Support
+
+The landing page includes built-in support for multiple languages with automatic detection and persistent preferences.
+
+### Available Languages
+
+- 🇺🇸 **English** (`en`) - Default language
+- 🇪🇸 **Spanish** (`es`) - Español
+
+### Features
+
+- ✅ **Automatic language detection** - Detects browser language on first visit
+- ✅ **Language switcher** - Flag buttons (🇺🇸 🇪🇸) in the navbar
+- ✅ **Persistent preferences** - Saves language choice in localStorage
+- ✅ **Complete translation** - All content including form validation messages
+- ✅ **Responsive design** - Language buttons adapt to mobile menu
+
+### How It Works
+
+When a user visits the site:
+
+1. **First visit**: The system detects the browser's language (`navigator.language`)
+   - If browser is in Spanish → Shows content in Spanish
+   - Otherwise → Shows content in English
+
+2. **Language selection**: User clicks a flag button (🇺🇸 or 🇪🇸)
+   - Content updates instantly without page reload
+   - Preference is saved to localStorage
+
+3. **Return visits**: The saved preference is loaded automatically
+
+### Customizing Translations
+
+All translations are defined in a dedicated file: `src/website/assets/js/i18n.js`
+
+This file contains:
+- The `translations` object with all language strings
+- i18n utility functions (`getTranslation`, `changeLanguage`, `initLanguage`, etc.)
+
+```javascript
+const translations = {
+    en: {
+        nav: {
+            features: "Features",
+            architecture: "Architecture",
+            // ... more translations
+        },
+        hero: {
+            title: "Lorem Ipsum Dolor Sit Amet",
+            // ... more translations
+        }
+        // ... more sections
+    },
+    es: {
+        nav: {
+            features: "Características",
+            architecture: "Arquitectura",
+            // ... more translations
+        }
+        // ... more sections
+    }
+};
+```
+
+**To modify existing translations:**
+
+1. Open `src/website/assets/js/i18n.js`
+2. Find the `translations` object at the top of the file
+3. Edit the text for the desired language
+4. Save and refresh your browser (changes are instant in development mode)
+
+**To add a new language:**
+
+1. Open `src/website/assets/js/i18n.js`
+2. Add a new language object to `translations`:
+   ```javascript
+   const translations = {
+       en: { /* ... */ },
+       es: { /* ... */ },
+       fr: {  // New French translation
+           nav: {
+               features: "Fonctionnalités",
+               // ... translate all keys
+           }
+       }
+   };
+   ```
+
+2. Add a new flag button in `src/website/index.html`:
+   ```html
+   <button class="lang-btn" data-lang="fr" aria-label="Français" title="Français">
+       🇫🇷
+   </button>
+   ```
+
+3. Update CSS if needed in `src/website/assets/css/style.css`
+
+**To add a new translatable element:**
+
+1. Add the `data-i18n` attribute in HTML:
+   ```html
+   <h2 data-i18n="section.newTitle">Default Text</h2>
+   ```
+
+2. Add translations to the `translations` object:
+   ```javascript
+   en: {
+       section: {
+           newTitle: "New Section Title"
+       }
+   },
+   es: {
+       section: {
+           newTitle: "Nuevo Título de Sección"
+       }
+   }
+   ```
+
+**For input placeholders:**
+
+Use `data-i18n-placeholder` instead:
+```html
+<input data-i18n-placeholder="contact.form.namePlaceholder" placeholder="John Doe">
+```
+
+### Language Button Styling
+
+The language buttons are designed to be discrete and non-intrusive. You can customize their appearance in `src/website/assets/css/style.css`:
+
+```css
+.lang-btn {
+    /* Customize size, colors, opacity, etc. */
+}
+```
+
 ## 🎨 Customization
 
 ### Update the Logo
@@ -372,6 +510,8 @@ Or use an image:
 ### Update Content
 
 Edit the content in `src/website/index.html` to replace the lorem ipsum text with your actual content.
+
+**Note:** If you're using the multi-language feature, remember to update translations in both languages in `src/website/assets/js/i18n.js`.
 
 ### Customize Colors
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang-dynamic id="top">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,19 +16,27 @@
     <!-- NAVBAR -->
     <header class="navbar">
         <div class="container">
-            <div class="logo">
+            <a href="#top" class="logo" aria-label="Go to top">
                 <span class="logo-text">LOGO</span>
-            </div>
+            </a>
             <button class="hamburger" id="hamburger" aria-label="Menu">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
             <nav id="navMenu">
-                <a href="#features">Features</a>
-                <a href="#architecture">Architecture</a>
-                <a href="#usecases">Use Cases</a>
-                <a href="#contact">Contact</a>
+                <a href="#features" data-i18n="nav.features">Features</a>
+                <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
+                <a href="#usecases" data-i18n="nav.usecases">Use Cases</a>
+                <a href="#contact" data-i18n="nav.contact">Contact</a>
+                <div class="language-switcher">
+                    <button class="lang-btn" data-lang="en" aria-label="English" title="English">
+                        🇺🇸
+                    </button>
+                    <button class="lang-btn" data-lang="es" aria-label="Español" title="Español">
+                        🇪🇸
+                    </button>
+                </div>
             </nav>
         </div>
     </header>
@@ -39,12 +47,12 @@
         <div class="neural-network" id="neuralNetwork"></div>
         
         <div class="container">
-            <h1>Lorem Ipsum Dolor Sit Amet</h1>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+            <h1 data-i18n="hero.title">Lorem Ipsum Dolor Sit Amet</h1>
+            <p data-i18n="hero.subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
             
             <div class="buttons">
-                <a href="#contact" class="btn-primary">Get Started</a>
-                <a href="#features" class="btn-secondary">Learn More</a>
+                <a href="#contact" class="btn-primary" data-i18n="hero.getStarted">Get Started</a>
+                <a href="#features" class="btn-secondary" data-i18n="hero.learnMore">Learn More</a>
             </div>
         </div>
     </section>
@@ -52,27 +60,27 @@
     <!-- FEATURES -->
     <section id="features" class="section">
         <div class="container">
-            <h2>Main Features</h2>
+            <h2 data-i18n="features.title">Main Features</h2>
             <div class="features-grid">
 
                 <div class="feature-item">
-                    <h3>⚡ Fast Performance</h3>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                    <h3 data-i18n="features.feature1.title">⚡ Fast Performance</h3>
+                    <p data-i18n="features.feature1.desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
                 </div>
 
                 <div class="feature-item">
-                    <h3>🔧 Modular Design</h3>
-                    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+                    <h3 data-i18n="features.feature2.title">🔧 Modular Design</h3>
+                    <p data-i18n="features.feature2.desc">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
                 </div>
 
                 <div class="feature-item">
-                    <h3>🧠 Smart Solutions</h3>
-                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+                    <h3 data-i18n="features.feature3.title">🧠 Smart Solutions</h3>
+                    <p data-i18n="features.feature3.desc">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
                 </div>
 
                 <div class="feature-item">
-                    <h3>🔒 Secure Infrastructure</h3>
-                    <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.</p>
+                    <h3 data-i18n="features.feature4.title">🔒 Secure Infrastructure</h3>
+                    <p data-i18n="features.feature4.desc">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.</p>
                 </div>
 
             </div>
@@ -82,15 +90,15 @@
     <!-- ARCHITECTURE -->
     <section id="architecture" class="section dark">
         <div class="container">
-            <h2>System Architecture</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+            <h2 data-i18n="architecture.title">System Architecture</h2>
+            <p data-i18n="architecture.subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
 
             <div class="architecture-box">
                 <ul>
-                    <li><strong>Input Layer:</strong> Lorem ipsum dolor sit amet consectetur adipiscing.</li>
-                    <li><strong>Processing Engine:</strong> Sed do eiusmod tempor incididunt ut labore.</li>
-                    <li><strong>Rules & Decisions:</strong> Ut enim ad minim veniam quis nostrud.</li>
-                    <li><strong>Output Layer:</strong> Excepteur sint occaecat cupidatat non proident.</li>
+                    <li><strong data-i18n="architecture.layer1.title">Input Layer:</strong> <span data-i18n="architecture.layer1.desc">Lorem ipsum dolor sit amet consectetur adipiscing.</span></li>
+                    <li><strong data-i18n="architecture.layer2.title">Processing Engine:</strong> <span data-i18n="architecture.layer2.desc">Sed do eiusmod tempor incididunt ut labore.</span></li>
+                    <li><strong data-i18n="architecture.layer3.title">Rules & Decisions:</strong> <span data-i18n="architecture.layer3.desc">Ut enim ad minim veniam quis nostrud.</span></li>
+                    <li><strong data-i18n="architecture.layer4.title">Output Layer:</strong> <span data-i18n="architecture.layer4.desc">Excepteur sint occaecat cupidatat non proident.</span></li>
                 </ul>
             </div>
         </div>
@@ -99,28 +107,28 @@
     <!-- USE CASES -->
     <section id="usecases" class="section">
         <div class="container">
-            <h2>Use Cases</h2>
+            <h2 data-i18n="usecases.title">Use Cases</h2>
 
             <div class="usecases-grid">
 
                 <div class="usecase-item">
-                    <h3>📈 Data Analytics</h3>
-                    <p>Lorem ipsum dolor sit amet consectetur adipiscing elit sed do.</p>
+                    <h3 data-i18n="usecases.case1.title">📈 Data Analytics</h3>
+                    <p data-i18n="usecases.case1.desc">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do.</p>
                 </div>
 
                 <div class="usecase-item">
-                    <h3>🤖 Automation</h3>
-                    <p>Eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    <h3 data-i18n="usecases.case2.title">🤖 Automation</h3>
+                    <p data-i18n="usecases.case2.desc">Eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
 
                 <div class="usecase-item">
-                    <h3>🎯 Recommendations</h3>
-                    <p>Ut enim ad minim veniam quis nostrud exercitation ullamco.</p>
+                    <h3 data-i18n="usecases.case3.title">🎯 Recommendations</h3>
+                    <p data-i18n="usecases.case3.desc">Ut enim ad minim veniam quis nostrud exercitation ullamco.</p>
                 </div>
 
                 <div class="usecase-item">
-                    <h3>🛡️ Security Monitoring</h3>
-                    <p>Duis aute irure dolor in reprehenderit in voluptate velit.</p>
+                    <h3 data-i18n="usecases.case4.title">🛡️ Security Monitoring</h3>
+                    <p data-i18n="usecases.case4.desc">Duis aute irure dolor in reprehenderit in voluptate velit.</p>
                 </div>
 
             </div>
@@ -131,8 +139,8 @@
     <section id="contact" class="section dark">
         <div class="container">
             <div class="contact-header">
-                <h2>Get In Touch</h2>
-                <p class="contact-subtitle">Fill out the form and we'll get back to you shortly</p>
+                <h2 data-i18n="contact.title">Get In Touch</h2>
+                <p class="contact-subtitle" data-i18n="contact.subtitle">Fill out the form and we'll get back to you shortly</p>
             </div>
 
             <div class="contact-form-container">
@@ -143,12 +151,13 @@
                                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                                 <circle cx="12" cy="7" r="4"></circle>
                             </svg>
-                            Full Name
+                            <span data-i18n="contact.form.name">Full Name</span>
                         </label>
                         <input 
                             type="text" 
                             id="name" 
                             class="form-input" 
+                            data-i18n-placeholder="contact.form.namePlaceholder"
                             placeholder="John Doe" 
                             required
                             autocomplete="name"
@@ -161,12 +170,13 @@
                                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                                 <polyline points="22,6 12,13 2,6"></polyline>
                             </svg>
-                            Email
+                            <span data-i18n="contact.form.email">Email</span>
                         </label>
                         <input 
                             type="email" 
                             id="email" 
                             class="form-input" 
+                            data-i18n-placeholder="contact.form.emailPlaceholder"
                             placeholder="you@company.com" 
                             required
                             autocomplete="email"
@@ -178,19 +188,20 @@
                             <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                             </svg>
-                            Message
+                            <span data-i18n="contact.form.message">Message</span>
                         </label>
                         <textarea 
                             id="message" 
                             class="form-input form-textarea" 
                             rows="5" 
+                            data-i18n-placeholder="contact.form.messagePlaceholder"
                             placeholder="Tell us about your project or needs..."
                             required
                         ></textarea>
                     </div>
 
                     <button type="submit" class="btn-submit" id="submitBtn">
-                        <span class="btn-text">Send Message</span>
+                        <span class="btn-text" data-i18n="contact.form.submit">Send Message</span>
                         <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                             <polyline points="12 5 19 12 12 19"></polyline>
@@ -207,14 +218,17 @@
     <!-- FOOTER -->
     <footer>
         <div class="container">
-            <p>© 2025 Your Company Name</p>
+            <p data-i18n="footer.copyright">© 2025 Your Company Name</p>
         </div>
     </footer>
 
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
 
-    <script src="assets/js/main.js?v=20251119f"></script>
+    <!-- Load i18n module first -->
+    <script src="assets/js/i18n.js?v=20251120"></script>
+    <!-- Load main application script -->
+    <script src="assets/js/main.js?v=20251120"></script>
 </body>
 </html>
 

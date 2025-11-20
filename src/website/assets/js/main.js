@@ -1,7 +1,13 @@
 /**
  * Landing Page Template - Main JavaScript
  * Version: 1.0
+ * 
+ * Note: i18n functionality is in i18n.js
  */
+
+// ========================================
+// FORM SUBMISSION
+// ========================================
 
 // Form submission - GLOBAL con validación y toasts
 window.sendForm = async function(event) {
@@ -22,7 +28,11 @@ window.sendForm = async function(event) {
     
     // Validate empty fields
     if (!name || !email || !message) {
-        showToast('Incomplete fields', 'Please fill out all fields', 'error');
+        showToast(
+            window.getTranslation('contact.validation.incomplete'),
+            window.getTranslation('contact.validation.fillAll'),
+            'error'
+        );
         if (!name) nameInput.classList.add('error');
         if (!email) emailInput.classList.add('error');
         if (!message) messageInput.classList.add('error');
@@ -32,21 +42,33 @@ window.sendForm = async function(event) {
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-        showToast('Invalid email', 'Please enter a valid email address', 'error');
+        showToast(
+            window.getTranslation('contact.validation.invalidEmail'),
+            window.getTranslation('contact.validation.validEmail'),
+            'error'
+        );
         emailInput.classList.add('error');
         return false;
     }
     
     // Name validation (minimum 2 characters)
     if (name.length < 2) {
-        showToast('Name too short', 'Name must be at least 2 characters', 'error');
+        showToast(
+            window.getTranslation('contact.validation.nameShort'),
+            window.getTranslation('contact.validation.nameLong'),
+            'error'
+        );
         nameInput.classList.add('error');
         return false;
     }
     
     // Message validation (minimum 10 characters)
     if (message.length < 10) {
-        showToast('Message too short', 'Message must be at least 10 characters', 'error');
+        showToast(
+            window.getTranslation('contact.validation.messageShort'),
+            window.getTranslation('contact.validation.messageLong'),
+            'error'
+        );
         messageInput.classList.add('error');
         return false;
     }
@@ -60,7 +82,7 @@ window.sendForm = async function(event) {
     const btnText = submitBtn.querySelector('.btn-text');
     submitBtn.disabled = true;
     submitBtn.classList.add('loading');
-    if (btnText) btnText.textContent = 'Sending...';
+    if (btnText) btnText.textContent = window.getTranslation('contact.form.sending');
     
     try {
         
@@ -76,9 +98,19 @@ window.sendForm = async function(event) {
         
         if (response.ok && data.success) {
             if (data.demo) {
-                showToast('Message received', 'Demo mode: Configure SMTP to send real emails', 'info', 6000);
+                showToast(
+                    window.getTranslation('contact.messages.demoMode'),
+                    window.getTranslation('contact.messages.demoDesc'),
+                    'info',
+                    6000
+                );
             } else {
-                showToast('Message sent!', 'Thank you for contacting us! We\'ll respond soon.', 'success', 5000);
+                showToast(
+                    window.getTranslation('contact.messages.success'),
+                    window.getTranslation('contact.messages.successDesc'),
+                    'success',
+                    5000
+                );
             }
             
             // Clear form
@@ -88,24 +120,38 @@ window.sendForm = async function(event) {
             });
             
             // Show message in form as well
-            showFormMessage('✓ Message sent successfully', 'success');
+            showFormMessage(window.getTranslation('contact.messages.formSuccess'), 'success');
         } else {
-            showToast('Send error', data.error || 'Error sending message. Please try again.', 'error');
-            showFormMessage(data.error || 'Error sending message.', 'error');
+            showToast(
+                window.getTranslation('contact.messages.error'),
+                data.error || window.getTranslation('contact.messages.errorDesc'),
+                'error'
+            );
+            showFormMessage(
+                data.error || window.getTranslation('contact.messages.formError'),
+                'error'
+            );
             [nameInput, emailInput, messageInput].forEach(input => {
                 input.classList.remove('success');
             });
         }
     } catch (error) {
-        showToast('Connection error', 'Check your internet and try again.', 'error');
-        showFormMessage('Connection error. Please try again.', 'error');
+        showToast(
+            window.getTranslation('contact.messages.connectionError'),
+            window.getTranslation('contact.messages.connectionDesc'),
+            'error'
+        );
+        showFormMessage(
+            window.getTranslation('contact.messages.connectionError') + '. ' + window.getTranslation('contact.messages.connectionDesc'),
+            'error'
+        );
         [nameInput, emailInput, messageInput].forEach(input => {
             input.classList.remove('success');
         });
     } finally {
         submitBtn.disabled = false;
         submitBtn.classList.remove('loading');
-        if (btnText) btnText.textContent = 'Send Message';
+        if (btnText) btnText.textContent = window.getTranslation('contact.form.submit');
     }
     
     return false;
@@ -172,6 +218,11 @@ window.showFormMessage = function(text, type) {
 
 // DOM Ready
 document.addEventListener('DOMContentLoaded', () => {
+    
+    // Initialize language system (from i18n.js)
+    if (typeof window.initLanguage === 'function') {
+        window.initLanguage();
+    }
     
     // AGREGAR EVENT LISTENER AL FORMULARIO
     const contactForm = document.getElementById('contactForm');
@@ -246,6 +297,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+    
+    // Smooth scroll to top when clicking logo
+    const logo = document.querySelector('.logo');
+    if (logo) {
+        logo.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
     
     // Intersection Observer for scroll animations
     const observerOptions = {
